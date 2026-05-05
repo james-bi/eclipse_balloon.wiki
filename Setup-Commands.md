@@ -1,26 +1,26 @@
 # 🚀 Sixfab 4G HAT: New Unit Initialization Guide
 
-Este documento contiene los pasos necesarios para configurar un nuevo Sixfab 3G-4G LTE Base HAT cuando se empareja con una Raspberry Pi (basado en una imagen clonada de Ubuntu).
+This document covers the one-time setup required when a brand-new Sixfab 3G-4G LTE Base HAT is paired with a Raspberry Pi using a cloned Ubuntu SD card image.
 
-### Requisitos Previos
-*   Tarjeta SD clonada con `NetworkManager` y `minicom` instalados.
-*   Tarjeta SIM de Sixfab insertada.
-*   Puente (Bridge) o cable Micro-USB de datos conectado al puerto **USB (OTG)** de la Pi Zero (el puerto central).
+### Prerequisites
+*   Cloned SD card with `NetworkManager` and `minicom` pre-installed.
+*   Sixfab SIM card inserted.
+*   Micro-USB Data Bridge or Cable connected to the **USB (OTG)** port of the Pi Zero (the middle port).
 
 ---
 
-## 1. Encendido del Hardware (Wake Up)
-Los HATs nuevos suelen venir apagados. Es necesario enviar un pulso al pin **GPIO 22** para que la Pi detecte el módem por el bus USB.
+## 1. Physical Power-Up (Wake Up)
+New HATs are often shipped in a "Power Off" state. You must pulse **GPIO 22** to wake the modem so the Pi can detect it on the USB bus.
 
 ```bash
-# Configurar el pin como salida
+# Set the pin as an output
 sudo pinctrl set 22 op
 
-# Pulso High (Encender) -> Low (Mantener)
+# Pulse High (Power On) then Low (Hold)
 sudo pinctrl set 22 dh
 sleep 2
 sudo pinctrl set 22 dl
 
-# Esperar 10 segundos a que el bus USB registre el dispositivo
+# Wait 10 seconds for the USB bus to register the modem
 sleep 10
 lsusb
