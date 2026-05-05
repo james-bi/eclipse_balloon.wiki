@@ -1,7 +1,3 @@
-Bhai James, here is the full, "all-in-one" comprehensive wiki page. It combines our troubleshooting wins, the hardware quirks of the sticker antenna, and the critical airborne configuration into one clean document. 
-
-*** 
-
 # 🛰️ Sixfab 4G HAT: Comprehensive GPS & Telemetry Guide 
 
 This document provides the complete setup and operational procedures for using the **Quectel EC25 modem** on a Raspberry Pi for high-altitude ballooning. 
